@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Password Strength</title>
+  <style>
+    body { background: #f1f2f6; height: 100vh; display: flex; justify-content: center; align-items: center; margin: 0; }
+    .check { width: 320px; background: white; padding: 30px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd; margin-bottom: 15px; }
+    .bar { height: 10px; background: #eee; border-radius: 5px; overflow: hidden; }
+    .fill { height: 100%; width: 0%; transition: 0.3s; }
+  </style>
+</head>
+<body>
+  <div class="check">
+    <h3>Password Strength</h3>
+    <input type="password" id="pass" placeholder="Enter password" oninput="check()">
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <p id="msg">Enter a password</p>
+  </div>
+  <script>
+    function check() {
+      const p = document.getElementById('pass').value;
+      let strength = 0;
+      if(p.length > 6) strength++;
+      if(p.match(/[a-z]/) && p.match(/[A-Z]/)) strength++;
+      if(p.match(/[0-9]/)) strength++;
+      if(p.match(/[^a-zA-Z0-9]/)) strength++;
+      const fill = document.getElementById('fill');
+      const msg = document.getElementById('msg');
+      fill.style.width = strength * 25 + '%';
+      const colors = ['#e74c3c','#f39c12','#27ae60','#27ae60'];
+      fill.style.background = colors[strength-1] || '#eee';
+      const texts = ['Weak','Fair','Good','Strong'];
+      msg.textContent = texts[strength-1] || 'Too weak';
+    }
+  </script>
+</body>
+</html>
